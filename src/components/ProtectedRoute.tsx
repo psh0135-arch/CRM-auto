@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Loader2 } from "lucide-react";
+import { TEMPORARY_AUTH_BYPASS } from "@/lib/auth-mode";
 
 interface ProtectedRouteProps {
   children: ReactNode;
@@ -12,6 +13,10 @@ export function ProtectedRoute({ children, requireAdmin = false }: ProtectedRout
   const { user, isAdmin, loading } = useAuth();
   const location = useLocation();
 
+  if (TEMPORARY_AUTH_BYPASS && !requireAdmin) {
+    return <>{children}</>;
+  }
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -21,7 +26,13 @@ export function ProtectedRoute({ children, requireAdmin = false }: ProtectedRout
   }
 
   if (!user) {
-    return <Navigate to="/auth" state={{ from: location.pathname }} replace />;
+    return (
+      <Navigate
+        to={TEMPORARY_AUTH_BYPASS ? "/" : "/auth"}
+        state={{ from: location.pathname }}
+        replace
+      />
+    );
   }
 
   if (requireAdmin && !isAdmin) {

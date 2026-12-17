@@ -57,46 +57,54 @@ export default function AppLayout({ children, title, description, action }: AppL
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <NotificationBell />
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="flex items-center gap-2 rounded-full focus:outline-none focus:ring-2 focus:ring-ring">
-                    <Avatar className="h-8 w-8">
-                      <AvatarFallback className="bg-gradient-primary text-primary-foreground text-xs font-semibold">
-                        {initials}
-                      </AvatarFallback>
-                    </Avatar>
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuLabel>
-                    <div className="flex flex-col gap-1">
-                      <span className="text-sm font-medium truncate">
-                        {user?.user_metadata?.display_name || user?.email}
-                      </span>
-                      <span className="text-xs text-muted-foreground truncate">{user?.email}</span>
+              {user ? (
+                <>
+                  <NotificationBell />
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button className="flex items-center gap-2 rounded-full focus:outline-none focus:ring-2 focus:ring-ring">
+                        <Avatar className="h-8 w-8">
+                          <AvatarFallback className="bg-gradient-primary text-primary-foreground text-xs font-semibold">
+                            {initials}
+                          </AvatarFallback>
+                        </Avatar>
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-56">
+                      <DropdownMenuLabel>
+                        <div className="flex flex-col gap-1">
+                          <span className="text-sm font-medium truncate">
+                            {user.user_metadata?.display_name || user.email}
+                          </span>
+                          <span className="text-xs text-muted-foreground truncate">{user.email}</span>
+                          {isAdmin && (
+                            <Badge className="w-fit mt-1 bg-primary/10 text-primary hover:bg-primary/10 gap-1 text-[10px]">
+                              <Shield className="h-2.5 w-2.5" /> 관리자
+                            </Badge>
+                          )}
+                        </div>
+                      </DropdownMenuLabel>
+                      <DropdownMenuSeparator />
                       {isAdmin && (
-                        <Badge className="w-fit mt-1 bg-primary/10 text-primary hover:bg-primary/10 gap-1 text-[10px]">
-                          <Shield className="h-2.5 w-2.5" /> 관리자
-                        </Badge>
+                        <DropdownMenuItem onClick={() => navigate("/admin")}>
+                          <Shield className="mr-2 h-4 w-4" /> 관리자 페이지
+                        </DropdownMenuItem>
                       )}
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  {isAdmin && (
-                    <DropdownMenuItem onClick={() => navigate("/admin")}>
-                      <Shield className="mr-2 h-4 w-4" /> 관리자 페이지
-                    </DropdownMenuItem>
-                  )}
-                  <DropdownMenuItem disabled>
-                    <UserIcon className="mr-2 h-4 w-4" /> 내 계정
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleSignOut} className="text-destructive">
-                    <LogOut className="mr-2 h-4 w-4" /> 로그아웃
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                      <DropdownMenuItem disabled>
+                        <UserIcon className="mr-2 h-4 w-4" /> 내 계정
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={handleSignOut} className="text-destructive">
+                        <LogOut className="mr-2 h-4 w-4" /> 로그아웃
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </>
+              ) : (
+                <Badge variant="secondary" className="font-medium">
+                  로그인 없이 이용 중
+                </Badge>
+              )}
             </div>
           </header>
           <main className="flex-1 p-4 md:p-8">
