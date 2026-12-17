@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { TEMPORARY_AUTH_BYPASS } from "@/lib/auth-mode";
+import Welcome from "./pages/Welcome.tsx";
 import Index from "./pages/Index.tsx";
 import Campaigns from "./pages/Campaigns.tsx";
 import NewCampaign from "./pages/NewCampaign.tsx";
@@ -26,10 +27,10 @@ const App = () => (
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <AuthProvider>
           <Routes>
-            <Route path="/" element={<Index />} />
+            <Route path="/" element={<Welcome />} />
             <Route
               path="/auth"
-              element={TEMPORARY_AUTH_BYPASS ? <Navigate to="/" replace /> : <Auth />}
+              element={TEMPORARY_AUTH_BYPASS ? <Navigate to="/dashboard" replace /> : <Auth />}
             />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route

@@ -3,11 +3,12 @@ import { Sparkles, ArrowRight, KeyRound, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Aurora } from "@/components/Aurora";
 import { useAuth } from "@/contexts/AuthContext";
+import { TEMPORARY_AUTH_BYPASS } from "@/lib/auth-mode";
 
 export default function Welcome() {
   const { user, loading } = useAuth();
 
-  if (!loading && user) return <Navigate to="/dashboard" replace />;
+  if (!TEMPORARY_AUTH_BYPASS && !loading && user) return <Navigate to="/dashboard" replace />;
 
   return (
     <div className="relative min-h-screen flex items-center justify-center bg-background p-6 overflow-hidden">
@@ -33,17 +34,17 @@ export default function Welcome() {
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
           <Button asChild size="lg" className="bg-gradient-primary shadow-elevated min-w-[180px]">
-            <Link to="/auth">
+            <Link to={TEMPORARY_AUTH_BYPASS ? "/dashboard" : "/auth"}>
               시작하기
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="min-w-[180px] backdrop-blur-sm bg-background/40">
+          {!TEMPORARY_AUTH_BYPASS && <Button asChild size="lg" variant="outline" className="min-w-[180px] backdrop-blur-sm bg-background/40">
             <Link to="/auth?tab=signin">로그인</Link>
-          </Button>
+          </Button>}
         </div>
 
-        <nav aria-label="계정 도움말" className="mt-6 flex flex-wrap gap-4 justify-center text-sm">
+        {!TEMPORARY_AUTH_BYPASS && <nav aria-label="계정 도움말" className="mt-6 flex flex-wrap gap-4 justify-center text-sm">
           <Link
             to="/auth?help=find-email"
             className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
@@ -64,7 +65,7 @@ export default function Welcome() {
           >
             <KeyRound className="h-4 w-4" /> 비밀번호 변경
           </Link>
-        </nav>
+        </nav>}
       </div>
     </div>
   );
